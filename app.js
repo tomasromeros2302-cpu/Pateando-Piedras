@@ -1,0 +1,9 @@
+const el=id=>document.getElementById(id), cart=el('cart');
+let qty=0;try{qty=Math.min(99,Math.max(0,parseInt(localStorage.getItem('pap-kits')||'0',10)||0))}catch{}
+const money=n=>new Intl.NumberFormat('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n/100);
+function save(){el('count').textContent=qty;try{localStorage.setItem('pap-kits',qty)}catch{}}
+function render(){el('contents').innerHTML=qty?'<p>Kit Piedra a Piedra</p><div class="qty"><button id="less" aria-label="Quitar un kit">−</button><b>'+qty+'</b><button id="more" aria-label="Agregar otro kit" '+(qty>=99?'disabled':'')+'>+</button></div><p class="total">Costo estimado con IVA<br><b>$'+money(1275035*qty)+' CLP</b></p><p>Simulación sin cobro ni reserva de stock.</p><button class="primary" id="finish">Finalizar simulación</button>':'<p>Tu selección está vacía.</p><button class="primary" id="browse">Ver el kit</button>'}
+function show(){save();render();cart.showModal()}
+el('openCart').onclick=show;el('add').onclick=()=>{qty=Math.min(99,qty+1);show()};el('closeCart').onclick=()=>cart.close();
+el('contents').onclick=e=>{const id=e.target.id;if(id==='browse'){cart.close();location.hash='kit'}if(id==='less'||id==='more'){qty=Math.min(99,Math.max(0,qty+(id==='more'?1:-1)));save();render()}if(id==='finish'){const total=money(qty*1275035);el('contents').innerHTML='<p><b>Simulación completada.</b></p><p>'+qty+' kit(s) · Costo estimado: $'+total+' CLP con IVA.</p><p>No se ha realizado un pedido ni un cobro.</p><button id="browse" class="primary">Volver al kit</button>';qty=0;save()}};
+el('level').oninput=e=>{let n=Number(e.target.value),d=32-2*n;el('num').textContent=n;el('diam').textContent=d+' cm';el('target').style.width=(d*7)+'px';el('target').style.fontSize=Math.max(14,d*.87)+'px';e.target.setAttribute('aria-valuetext','Diana '+n+', '+d+' centímetros')};save();
