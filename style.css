@@ -30,3 +30,16 @@ h1,h2,h3,.brand,.strip b,.price,footer b{font-family:Barlow,Arial,sans-serif;fon
 .hero figure{background:#e7dfcf}.hero figure img{object-fit:contain;background:#f2e9d8;height:clamp(250px,32vw,440px);padding:20px}
 .aros{width:148px;border-radius:20px}.plan{grid-column:1/-1}.origin img,.brand img{border-radius:50%}#target{background:transparent;border:12px solid var(--r);color:var(--n)}.primary{background:var(--a);border-color:var(--a);color:var(--n)}.primary:hover{background:#f3ce5b;border-color:#f3ce5b}.camp{align-items:start}.camp h3{margin-top:0}.hero h1{font-size:clamp(54px,6.3vw,98px)}
 @media(max-width:780px){header{flex-wrap:wrap;padding-block:10px}nav{display:flex;order:3;width:100%;justify-content:space-between;gap:4px;font-size:15px}.kit aside{padding:22px}header .brand{font-size:20px}}
+
+.cover-title {
+  margin: 0 auto;
+  width: min(100%, 1180px);
+  line-height: 0;
+}
+.cover-title a, .cover-title img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#simulador { scroll-margin-top: 1.5rem; }
+.kit .aros { width: min(45%, 160px); vertical-align: middle; }
